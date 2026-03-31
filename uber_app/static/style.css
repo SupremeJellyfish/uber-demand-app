@@ -1,0 +1,18 @@
+/* Custom styles for the Uber trip prediction app */
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.card {
+    border-radius: 0.5rem;
+}
+
+.btn-primary {
+    background-color: #4A90E2;
+    border-color: #357ABD;
+}
+
+.btn-primary:hover {
+    background-color: #357ABD;
+    border-color: #2A5B90;
+}

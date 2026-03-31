@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uber Trip Demand Predictor</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-1CmrxMRARb6aLqgBO7W4eG32KzqLhsUVd8zMmdOe3jF5xiHyOzGk1ElF6kDVGnzk"
+        crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row mb-4">
+            <div class="col text-center">
+                <h1 class="display-5 fw-bold">Uber Trip Demand Prediction</h1>
+                <p class="lead text-muted">
+                    Forecast the number of Uber trips for a given date using a machine–learning model trained on New York City TLC data.
+                </p>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <form method="post" novalidate>
+                            <div class="mb-3">
+                                <label for="date" class="form-label">Select Date</label>
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="date"
+                                    name="date"
+                                    required
+                                    value="{{ date_value }}"
+                                />
+                            </div>
+                            <div class="mb-3">
+                                <label for="active_vehicles" class="form-label">Estimated Active Vehicles (optional)</label>
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    id="active_vehicles"
+                                    name="active_vehicles"
+                                    placeholder="Enter number of active vehicles"
+                                    value="{{ active_vehicles_value }}"
+                                />
+                                <div class="form-text">
+                                    If left blank, the model uses the historical average number of active vehicles (~1,307).
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Predict Trips</button>
+                        </form>
+                        {% if error_message %}
+                        <div class="alert alert-danger mt-3" role="alert">
+                            {{ error_message }}
+                        </div>
+                        {% endif %}
+                        {% if prediction is not none %}
+                        <div class="alert alert-success mt-3" role="alert">
+                            <strong>Predicted trips:</strong> {{ prediction | int }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col">
+                <h4>About this project</h4>
+                <p>
+                    This web application is part of a TY dissertation project analysing Uber trip
+                    demand in New York City.  A RandomForestRegressor model was trained on
+                    aggregated daily trip data from January and February 2015 provided through
+                    the NYC TLC FOIL request.  Features such as day of the week, day of the
+                    month, month and week of year are used to forecast the expected number of
+                    trips.
+                </p>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeo9gA7Qf3bJpP2rEiHMYbV5JmEQx1nZdseEUdir6LQnN9Jl" crossorigin="anonymous"></script>
+</body>
+</html>
